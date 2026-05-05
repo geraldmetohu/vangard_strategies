@@ -27,7 +27,7 @@ export default function AboutUs() {
           <div className="w-full md:w-1/2 mt-8 md:mt-0 md:pl-12">
             <h2 className="text-3xl font-bold text-[#cbed8f]">Who We Are</h2>
             <p className="mt-4 text-lg leading-relaxed">
-              Vangard is an expert consultancy providing end-to-end support in procurement, tendering, and contract acquisition. Our team comprises professionals with extensive experience in both UK and international procurement environments; including public sector frameworks, private sector supply chains, and border crossing contracting.
+              Vangard is an expert consultancy providing end-to-end support in procurement, tendering, and contract acquisition. Our team comprises professionals with extensive experience across UK and international procurement environments, including public sector frameworks, private sector supply chains, and cross-border contracting.
             </p>
             <p className="mt-4 text-lg leading-relaxed">
               We offer a comprehensive range of services designed to assist organisations through each stage of the procurement lifecycle; from initial compliance and accreditation to bid preparation, submission, and post-award obligations. Our approach is tailored, methodical, and rooted in a thorough understanding of procurement regulations and industry best practices.
@@ -99,11 +99,11 @@ export default function AboutUs() {
             <div className="bg-[#070F2B] p-6 rounded-xl shadow-lg">
               <div className="flex justify-center">
                 <Image 
-                  src="/team1.jpg" 
-                  alt="" 
+                  src="/engineer.jpg" 
+                  alt="Vangard Strategies team member" 
                   width={150} 
                   height={150} 
-                  className="rounded-full" 
+                  className="rounded-full object-cover h-[150px] w-[150px]" 
                 />
               </div>
               <h3 className="mt-4 text-xl font-semibold">Krenar</h3>
@@ -112,11 +112,11 @@ export default function AboutUs() {
             <div className="bg-[#070F2B] p-6 rounded-xl shadow-lg">
               <div className="flex justify-center">
                 <Image 
-                  src="/team2.jpg" 
-                  alt="" 
+                  src="/women.png" 
+                  alt="Vangard Strategies team member" 
                   width={150} 
                   height={150} 
-                  className="rounded-full" 
+                  className="rounded-full object-cover h-[150px] w-[150px]" 
                 />
               </div>
               <h3 className="mt-4 text-xl font-semibold">Gerald</h3>
@@ -125,11 +125,11 @@ export default function AboutUs() {
             <div className="bg-[#070F2B] p-6 rounded-xl shadow-lg">
               <div className="flex justify-center">
                 <Image 
-                  src="/team3.jpg" 
-                  alt="" 
+                  src="/finance.jpg" 
+                  alt="Vangard Strategies team member" 
                   width={150} 
                   height={150} 
-                  className="rounded-full" 
+                  className="rounded-full object-cover h-[150px] w-[150px]" 
                 />
               </div>
               <h3 className="mt-4 text-xl font-semibold">Alex</h3>

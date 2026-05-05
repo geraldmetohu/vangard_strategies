@@ -7,7 +7,7 @@ export default function Contract() {
       <section id="home" className="w-full relative">
         <Hero
           title="Contracts"
-          subtitle="Comming Soon"
+          subtitle="Coming Soon"
           imageUrl="/VS.jpeg"
         />
       </section>

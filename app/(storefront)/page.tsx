@@ -1,6 +1,7 @@
 "use client";
 import { Hero } from "../componets/storefront/Hero";
 import { motion } from "framer-motion";
+import { siteConfig } from "@/app/lib/site";
 
 export default function IndexPage() {
   return (
@@ -67,7 +68,7 @@ export default function IndexPage() {
                       [
                         "Contract drafting",
                         "Tender and procurement management",
-                        "Partnerships with public/private entities",
+                        "Commercial growth planning",
                         "Bid documentation support",
                       ],
                     ][i].map((line, idx) => (
@@ -160,37 +161,6 @@ export default function IndexPage() {
           </motion.a>
         </motion.div>
       </section>
-      <section
-        id="partners"
-        className="relative min-h-screen py-20 px-6 text-white overflow-hidden"
-      >
-        <div
-          className="absolute inset-0 bg-fixed bg-center bg-cover"
-          style={{ backgroundImage: "url('/sectors2.jpg')" }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#070F2B]/80 to-[#1B1A55]/80" />
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.8 }}
-          className="relative container mx-auto max-w-3xl space-y-6 text-center"
-        >
-          <h2 className="text-4xl font-bold tracking-wide text-[#cbed8f]">Our Partners</h2>
-          <p className="mt-4 text-lg leading-relaxed">
-            We believe strong partnerships are essential to delivering higher performing solutions. Vangard collaborates with accreditation bodies, legal compliance experts, tender support specialists, framework holders, and prime contractors to build an ecosystem that drives innovation and reliability.
-          </p>
-          <p className="text-lg leading-relaxed">
-            Our network ensures clients access top‑tier expertise and trusted delivery partners, enabling you to navigate complex procurement landscapes with confidence.
-          </p>
-          <a
-            href="/partners"
-            className="mt-4 inline-block px-8 py-3 bg-green-500 text-white rounded-full font-semibold shadow-lg hover:bg-green-600 transition duration-300"
-          >
-            Discover Partners
-          </a>
-        </motion.div>
-      </section>
-
       {/* About Section */}
       <section
         id="about-us"
@@ -209,10 +179,10 @@ export default function IndexPage() {
         >
           <h2 className="text-4xl font-bold tracking-wide text-[#cbed8f]">About Us</h2>
           <p className="mt-4 text-xl leading-relaxed">
-            Vangard is an expert consultancy providing end-to-end support in procurement, tendering, and contract acquisition. Our team draws on deep experience in both UK and international procurement environments: including public sector frameworks, private sector supply chains, and border crossing contracting.
+            Vangard is an expert consultancy providing end-to-end support in procurement, tendering, and contract acquisition. Our team draws on deep experience across UK and international procurement environments, including public sector frameworks, private sector supply chains, and cross-border contracting.
           </p>
           <p className="text-xl leading-relaxed">
-            We guide businesses through every procurement lifecycle stage, starting from compliance and accreditation to bid preparation, submission, while remaining professional, reliable, and satisfactionary.
+            We guide businesses through every stage of the procurement lifecycle, from compliance and accreditation to bid preparation and submission, with a professional and reliable approach focused on results.
           </p>
           <a
             href="/about"
@@ -241,13 +211,13 @@ export default function IndexPage() {
         >
           <h2 className="text-4xl font-bold tracking-wide text-[#cbed8f]">Our Work</h2>
           <p className="mt-4 text-xl leading-relaxed">
-            Our track record includes helping clients win major public and private sector contracts, achieve ISO certifications, and optimize procurement strategies, resulting on measurable impact and sustainable growth.
+            Our track record includes helping clients win major public and private sector contracts, achieve ISO certifications, and optimise procurement strategies, resulting in measurable impact and sustainable growth.
           </p>
           <a
-            href="/partners"
+            href="/services"
             className="mt-4 inline-block px-8 py-3 bg-green-500 text-white rounded-full font-semibold shadow-lg hover:bg-green-600 transition duration-300"
           >
-            Explore Case Studies
+            Explore Services
           </a>
         </motion.div>
       </section>
@@ -273,7 +243,7 @@ export default function IndexPage() {
             Ready to accelerate your growth? Contact Vangard to discuss your procurement and contract needs. Our expert consultants are here to guide you every step of the way.
           </p>
           <p className="text-xl leading-relaxed">
-            Email us at <a href="mailto:info@vangardconsulting.com" className="font-bold text-[#fef9c3]">info@vangardconsulting.com</a> or call <a href="tel:+447777277507" className="font-bold text-[#fef9c3]">+44 7777 277 507</a> to start the conversation.
+            Email us at <a href={`mailto:${siteConfig.email}`} className="font-bold text-[#fef9c3]">{siteConfig.email}</a> or call <a href={`tel:${siteConfig.phoneHref}`} className="font-bold text-[#fef9c3]">{siteConfig.phoneDisplay}</a> to start the conversation.
           </p>
 
           <a

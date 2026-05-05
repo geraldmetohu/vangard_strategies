@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { siteConfig } from "@/app/lib/site";
 
 export default function FAQs() {
   return (
@@ -41,7 +41,7 @@ export default function FAQs() {
 
             <div>
               <h2 className="text-2xl font-semibold text-[#cbed8f]">How do I get started?</h2>
-              <p className="mt-2 text-lg">You can reach out via <a href="mailto:info@vangardconsulting.com" className="underline text-blue-300">info@vangardconsulting.com</a> or call us at <span className="font-semibold">+44 7777 277507</span> to book your consultation.</p>
+              <p className="mt-2 text-lg">You can reach out via <a href={`mailto:${siteConfig.email}`} className="underline text-blue-300">{siteConfig.email}</a> or call us at <span className="font-semibold">{siteConfig.phoneDisplay}</span> to book your consultation.</p>
             </div>
           </div>
         </div>

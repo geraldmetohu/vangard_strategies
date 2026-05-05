@@ -1,13 +1,15 @@
 // app/(storefront)/contact/page.tsx
-export const dynamic = "force-dynamic"; // tell Next to never SSG this page
+import type { Metadata } from "next";
+import { siteConfig } from "@/app/lib/site";
 import ContactFormClient from "./ContactFormClient";
 
-// This page-level component is a server component.
-// We wrap the client‐side form in Suspense so that
-// useSearchParams (a CSR hook) is only ever called inside a client boundary.
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: `Contact ${siteConfig.name}`,
+  description: `Speak with ${siteConfig.name} about procurement, compliance, policy drafting, business setup, or tender support.`,
+};
 
 export default function ContactPage() {
-  return (
-      <ContactFormClient />
-  );
+  return <ContactFormClient />;
 }

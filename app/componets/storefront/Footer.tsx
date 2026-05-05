@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Facebook, Twitter, Linkedin, Instagram } from "lucide-react";
+import { Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { siteConfig } from "@/app/lib/site";
 
 export function Footer() {
   return (
@@ -51,11 +52,6 @@ export function Footer() {
               </Link>
             </li>
             <li>
-              <Link href="/partners" className="text-gray-400 hover:text-white transition">
-                Our Partners
-              </Link>
-            </li>
-            <li>
               <Link href="/about" className="text-gray-400 hover:text-white transition">
                 About
               </Link>
@@ -82,39 +78,42 @@ export function Footer() {
                 Privacy Policy
               </Link>
             </li>
+            <li>
+              <Link href="/cookies" className="text-gray-400 hover:text-white transition">
+                Cookie Policy
+              </Link>
+            </li>
           </ul>
         </div>
 
         {/* Contact Info */}
         <div>
           <h3 className="text-lg font-semibold mb-2">Contact Us</h3>
-          <p className="text-gray-400">Email: info@vangardstrategies.com</p>
-          <p className="text-gray-400">Phone: +44 7777 277 507</p>
-          <p className="text-gray-400">
-            Location: Building 3, North London Business Park, London, N11 1GN, UK
-          </p>
+          <p className="text-gray-400">Email: {siteConfig.email}</p>
+          <p className="text-gray-400">Phone: {siteConfig.phoneDisplay}</p>
+          <p className="text-gray-400">Location: {siteConfig.address}</p>
         </div>
       </div>
 
       {/* Social Media Links */}
       <div className="mt-8 flex justify-center space-x-6">
-        <Link href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition">
-          <Facebook size={24} />
+        <Link href={`mailto:${siteConfig.email}`} className="text-gray-400 hover:text-white transition" aria-label="Email Vangard Strategies">
+          <Mail size={24} />
         </Link>
-        <Link href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition">
-          <Twitter size={24} />
+        <Link href={`tel:${siteConfig.phoneHref}`} className="text-gray-400 hover:text-white transition" aria-label="Call Vangard Strategies">
+          <Phone size={24} />
         </Link>
-        <Link href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition">
+        <Link href={siteConfig.linkedIn} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition">
           <Linkedin size={24} />
         </Link>
-        <Link href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition">
-          <Instagram size={24} />
+        <Link href="/contact" className="text-gray-400 hover:text-white transition" aria-label="Contact Vangard Strategies">
+          <MapPin size={24} />
         </Link>
       </div>
 
       {/* Copyright */}
       <div className="border-t border-gray-700 mt-8 pt-6 text-center text-gray-500 text-sm">
-        <p>&copy; {new Date().getFullYear()} Vangard Strategies. All Rights Reserved.</p>
+        <p>&copy; {new Date().getFullYear()} {siteConfig.name}. All Rights Reserved.</p>
       </div>
     </footer>
   );

@@ -8,10 +8,9 @@ export const navbarLinks = [
   { id: 0, name: "Home", href: "/" },
   { id: 1, name: "Services", href: "/services" },
   { id: 2, name: "Sectors", href: "/sectors" },
-  { id: 3, name: "Partners", href: "/partners" },
-  { id: 4, name: "About", href: "/about" },
-  { id: 5, name: "Contact", href: "/contact" },
-  { id: 6, name: "Contracts Register", href: "/contracts" },
+  { id: 3, name: "About", href: "/about" },
+  { id: 4, name: "Contact", href: "/contact" },
+  { id: 5, name: "Contracts Register", href: "/contracts" },
 ];
 
 interface NavbarLinksProps {

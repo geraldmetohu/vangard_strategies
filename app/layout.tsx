@@ -4,6 +4,7 @@ import "./globals.css";
 import { NextSSRPlugin } from "@uploadthing/react/next-ssr-plugin";
 import { extractRouterConfig } from "uploadthing/server";
 import { ourFileRouter } from "./api/uploadthing/core";
+import { siteConfig } from "./lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,9 +17,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Vangard Strategies | UK Business Consultancy",
-  description:
-    "Vangard Consulting helps businesses with company setup, compliance, policies, certifications, and securing public & private sector tenders across the UK.",
+  metadataBase: new URL(siteConfig.domain),
+  title: {
+    default: `${siteConfig.name} | UK Business Consultancy`,
+    template: `%s | ${siteConfig.name}`,
+  },
+  description: siteConfig.description,
   keywords: [
     "UK business consultancy",
     "tender support",
@@ -32,25 +36,34 @@ export const metadata: Metadata = {
     "company compliance services",
     "business development UK"
   ],
+  alternates: {
+    canonical: siteConfig.domain,
+  },
   icons: {
-    icon: "/favicon.ico", // used for browser tab
+    icon: "/favicon.ico",
   },
   openGraph: {
-    title: "Vangard Strategies | Business Consultancy & Tender Support UK",
-    description:
-      "Experts in business setup, compliance, accreditation, and helping SMEs win government tenders and private sector contracts in the UK.",
-    url: "https://www.vangardstrategies.com",
-    siteName: "Vangard Strategies",
+    title: `${siteConfig.name} | Business Consultancy & Tender Support UK`,
+    description: siteConfig.description,
+    url: siteConfig.domain,
+    siteName: siteConfig.name,
     images: [
       {
-        url: "https://www.vangardstrategies.com/logo_v.png",
+        url: `${siteConfig.domain}/logo_v.png`,
         width: 1200,
         height: 630,
-        alt: "Vangard Strategies - UK Business Consultancy",
+        alt: `${siteConfig.name} - UK Business Consultancy`,
       }
     ],
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.name} | Business Consultancy & Tender Support UK`,
+    description: siteConfig.description,
+    images: [`${siteConfig.domain}/logo_v.png`],
+  },
+  category: "business",
 };
 
 export default function RootLayout({
@@ -71,14 +84,21 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Organization",
-              name: "Vangard Strategies",
-              url: "https://www.vangardstrategies.com",
-              logo: "https://www.vangardstrategies.com/logo_v.png",
-              description:
-                "Helping businesses with setup, certification, policy creation, and public/private sector tender success in the UK.",
-              sameAs: [
-                "https://www.linkedin.com/company/vangard-strategies"
-              ]
+              name: siteConfig.name,
+              url: siteConfig.domain,
+              logo: `${siteConfig.domain}/logo_v.png`,
+              description: siteConfig.description,
+              contactPoint: [
+                {
+                  "@type": "ContactPoint",
+                  telephone: siteConfig.phoneHref,
+                  contactType: "customer support",
+                  email: siteConfig.email,
+                  areaServed: "GB",
+                  availableLanguage: ["English"],
+                },
+              ],
+              sameAs: [siteConfig.linkedIn],
             }),
           }}
         />

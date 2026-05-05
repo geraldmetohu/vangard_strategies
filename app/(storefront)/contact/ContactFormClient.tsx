@@ -3,6 +3,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useState, useEffect } from "react";
+import { siteConfig } from "@/app/lib/site";
 
 export default function ContactForm() {
   const searchParams = useSearchParams();
@@ -24,15 +25,60 @@ Thank you,
   const [email, setEmail] = useState("");
   const [address, setAddress] = useState("");
   const [message, setMessage] = useState(initialMessage);
+  const [status, setStatus] = useState<{
+    type: "idle" | "success" | "error";
+    message: string;
+  }>({ type: "idle", message: "" });
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     setMessage(initialMessage);
   }, [initialMessage]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log({ fullName, email, address, message });
-    alert("Form submitted!");
+    setIsSubmitting(true);
+    setStatus({ type: "idle", message: "" });
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ fullName, email, address, message }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.ok) {
+        throw new Error(data.error ?? "Unable to send your enquiry.");
+      }
+
+      if (data.delivery === "mailto" && data.mailtoUrl) {
+        setStatus({
+          type: "success",
+          message: `Your email app is opening so you can send this enquiry to ${siteConfig.email}.`,
+        });
+        window.location.href = data.mailtoUrl;
+      } else {
+        setStatus({
+          type: "success",
+          message: "Your enquiry has been sent successfully. We will get back to you soon.",
+        });
+        setFullName("");
+        setEmail("");
+        setAddress("");
+        setMessage(initialMessage);
+      }
+    } catch (error) {
+      setStatus({
+        type: "error",
+        message: error instanceof Error ? error.message : "Unable to send your enquiry.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -46,6 +92,12 @@ Thank you,
             Get more information about {sectorName}
           </p>
         )}
+        <p className="mt-4 text-center text-sm text-slate-200">
+          Email: <a href={`mailto:${siteConfig.email}`} className="underline">{siteConfig.email}</a> | Phone:{" "}
+          <a href={`tel:${siteConfig.phoneHref}`} className="underline">
+            {siteConfig.phoneDisplay}
+          </a>
+        </p>
         <form onSubmit={handleSubmit} className="mt-8 space-y-6">
           {/* Full Name */}
           <div>
@@ -104,10 +156,18 @@ Thank you,
           </div>
           <button
             type="submit"
+            disabled={isSubmitting}
             className="w-full bg-green-500 hover:bg-green-600 transition text-white font-semibold py-3 rounded-full"
           >
-            Send
+            {isSubmitting ? "Sending..." : "Send"}
           </button>
+          {status.type !== "idle" && (
+            <p
+              className={`text-sm ${status.type === "success" ? "text-green-300" : "text-red-300"}`}
+            >
+              {status.message}
+            </p>
+          )}
         </form>
       </div>
     </div>
